@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { readEntries } from "../../../infrastructure/server.mjs";
+import { readEntries, singleEntry } from "../../../infrastructure/server.mjs";
 import {
   origin,
   metadata,
@@ -7,8 +7,7 @@ import {
   isPublic,
 } from "../../../infrastructure/site.mjs";
 import { resolveEntry, wordPath } from "../../../application/seo.mjs";
-import { link, queryLink } from "../../../application/routes.mjs";
-import "./word.css";
+import Client from "../../Client";
 
 // Render common entry points at build time. Vercel caches the rest on demand.
 export function generateStaticParams() {
@@ -35,16 +34,8 @@ export async function generateMetadata({ params }) {
   );
 }
 export default async function Word({ params }) {
-  const { id, word, page, definitions } = await getWord(params);
+  const { id, word, definitions } = await getWord(params);
   const entries = readEntries();
-  const neighbors = [];
-  for (
-    let i = Math.max(0, id - 3);
-    i <= Math.min(entries.length - 1, id + 3);
-    i++
-  ) {
-    if (i !== id && entries[i][2].length) neighbors.push(i);
-  }
   const schema = {
     "@context": "https://schema.org",
     "@type": "DefinedTerm",
@@ -65,44 +56,10 @@ export default async function Word({ params }) {
           __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
         }}
       />
-      <header>
-        <nav>
-          <a className="brand" href="/">
-            Farabi
-          </a>
-          <a href="/">Sözlük</a>
-          <a href={"/" + queryLink("t", word)}>Eş ve zıt anlam</a>
-        </nav>
-      </header>
-      <main>
-        <article className="entry">
-          <small>Büyük Türkçe Sözlük · PDF s. {page}</small>
-          <h1>{word}</h1>
-          <ol>
-            {definitions.map((definition, i) => (
-              <li key={i}>{definition}</li>
-            ))}
-          </ol>
-          <a className="primary" href={"/" + link(id)}>
-            Sözlükte aç
-          </a>
-        </article>
-        <h2>Alfabetik komşular</h2>
-        <div className="chips">
-          {neighbors.map((n) => (
-            <a
-              className="chip"
-              key={n}
-              href={isPublic ? wordPath(n, entries[n][0]) : "/" + link(n)}
-            >
-              {entries[n][0]}
-            </a>
-          ))}
-        </div>
-      </main>
-      <footer>
-        <a href="/">Farabi · Büyük Türkçe Sözlük</a>
-      </footer>
+      <Client
+        initial={singleEntry(id)}
+        preview={{ publicLinks: isPublic, count: entries.length }}
+      />
     </div>
   );
 }

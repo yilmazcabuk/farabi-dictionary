@@ -54,10 +54,7 @@ export default function Home({ recent, clear }) {
               </time>
             </div>
             <h2>
-              <a
-                href={preview.publicLinks ? wordPath(id, word) : link(id)}
-                data-entry={id}
-              >
+              <a href={preview.publicLinks ? wordPath(id, word) : link(id)}>
                 {word}
               </a>
             </h2>
@@ -75,7 +72,6 @@ export default function Home({ recent, clear }) {
                   className="tile"
                   key={name}
                   href={preview.publicLinks ? wordPath(i, name) : link(i)}
-                  data-entry={i}
                 >
                   <Icon path={path} />
                   <span>
@@ -101,7 +97,15 @@ export default function Home({ recent, clear }) {
           </Bar>
           <div className="chips">
             {recent.map(([id, word]) => (
-              <a className="chip" href={link(id)} key={id}>
+              <a
+                className="chip"
+                href={
+                  preview.publicLinks && !preview.missing.includes(id)
+                    ? wordPath(id, word)
+                    : link(id)
+                }
+                key={id}
+              >
                 {word}
               </a>
             ))}

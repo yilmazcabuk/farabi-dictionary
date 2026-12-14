@@ -17,19 +17,19 @@ export default function Header({ dark, toggleTheme }) {
   return (
     <header>
       <nav>
-        <a className="brand" href="#">
+        <a className="brand" href="/">
           <svg viewBox="0 0 40 40" strokeWidth="2.3">
             <path d="M20 33Q11 28 3 30V9L7 9M20 33Q29 28 37 30V9H33M20 31Q15 25 8 25V4Q15 5 20 11Q25 5 32 4V25Q25 25 20 31V11" />
           </svg>
           Farabi
         </a>
-        <a id="home" className={active("home")} href="#">
+        <a id="home" className={active("home")} href="/">
           Sözlük
         </a>
-        <a id="th" className={active("th")} href="#t/">
+        <a id="th" className={active("th")} href="/#t/">
           Eş ve zıt anlam
         </a>
-        <a id="fav" className={active("fav")} href="#saved">
+        <a id="fav" className={active("fav")} href="/#saved">
           <Icon path={mark} />
           Kaydedilenler
           {saved.length > 0 && <span className="count">{saved.length}</span>}
@@ -87,21 +87,25 @@ export function Search({ home, submit, cursor, move }) {
   return (
     <>
       <div className="hero">
-        <img
-          alt=""
-          className="panorama"
-          width="1150"
-          height="404"
-          src="/bosphorus.svg"
-          fetchPriority="high"
-        />
-        <svg id="sea" ref={sea} aria-hidden="true" />
-        <div className="mast">
-          <h1>Büyük Türkçe Sözlük</h1>
-          <div className="meta">
-            72.855 madde <em>✦</em> 98.076 tanım
-          </div>
-        </div>
+        {home && (
+          <>
+            <img
+              alt=""
+              className="panorama"
+              width="1150"
+              height="404"
+              src="/bosphorus.svg"
+              fetchPriority="high"
+            />
+            <svg id="sea" ref={sea} aria-hidden="true" />
+            <div className="mast">
+              <h1>Büyük Türkçe Sözlük</h1>
+              <div className="meta">
+                72.855 madde <em>✦</em> 98.076 tanım
+              </div>
+            </div>
+          </>
+        )}
         <form
           onSubmit={(e) => {
             e.preventDefault();

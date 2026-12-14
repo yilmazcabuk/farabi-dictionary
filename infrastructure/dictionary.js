@@ -33,3 +33,11 @@ export function load() {
       throw e;
     }));
 }
+
+export async function loadEntry(id) {
+  const response = await fetch("/entry/" + id);
+  if (!response.ok) throw Error("Entry unavailable");
+  const data = await response.json();
+  if (data.id !== id) throw Error("Unexpected entry");
+  return data;
+}

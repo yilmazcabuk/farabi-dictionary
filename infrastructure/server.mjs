@@ -10,3 +10,15 @@ export function readEntries() {
 export function sitemapParts() {
   return (parts ??= sitemapPaths(readEntries()));
 }
+import { createDictionary } from "../domain/dictionary.mjs";
+import { entrySlice } from "../application/entrySlice.mjs";
+let dictionary;
+export function singleEntry(id) {
+  dictionary ??= createDictionary(
+    readEntries(),
+    JSON.parse(
+      gunzipSync(readFileSync(process.cwd() + "/public/relations-v1.bin")),
+    ),
+  );
+  return entrySlice(dictionary, id);
+}

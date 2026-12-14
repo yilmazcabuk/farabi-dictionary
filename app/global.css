@@ -401,7 +401,7 @@ article {
   margin-top: 15px;
 }
 .item b,
-.entry h2 {
+.entry :is(h2, .headword) {
   word-break: break-word;
 }
 .item a:hover {
@@ -506,7 +506,7 @@ mark {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
-.entry h2 {
+.entry :is(h2, .headword) {
   font-size: 44px;
 }
 button:focus-visible,
@@ -560,7 +560,7 @@ a:focus-visible {
   .feature {
     padding-bottom: 154px;
   }
-  .entry h2 {
+  .entry :is(h2, .headword) {
     font-size: 34px;
   }
   .entry ol {
@@ -823,7 +823,7 @@ h1 {
   gap: 14px;
   margin: 12px 0;
 }
-.kind h4 {
+.kind .relation-title {
   font-size: 14px;
   min-width: 164px;
   margin: 0;
@@ -838,14 +838,14 @@ h1 {
   display: inline-flex;
   border-color: transparent;
 }
-.k0 h4 {
+.k0 .relation-title {
   color: #a44c31;
 }
 .k0 .chip {
   color: #914329;
   background: #fbe8dc;
 }
-.dark .k0 h4 {
+.dark .k0 .relation-title {
   color: #ffc69e;
 }
 .dark .k0 .chip {
@@ -927,7 +927,7 @@ h1 {
   .kind {
     display: block;
   }
-  .kind h4 {
+  .kind .relation-title {
     margin: 16px 0 8px;
   }
   .pairs {
@@ -1365,7 +1365,7 @@ nav .brand {
 .round:hover {
   background: var(--panel);
 }
-body:not(.inside) main {
+body:not(.inside) > div:not(.inside) main {
   width: 100%;
 }
 body:not(.inside) #letters,
@@ -1662,7 +1662,7 @@ footer {
   padding: 20px 0 30px;
   font-size: 14px;
 }
-.entry h2,
+.entry :is(h2, .headword),
 .thentry h2,
 .intro h2 {
   font-size: 44px;
@@ -1703,7 +1703,7 @@ footer {
   display: block;
   margin: 0 0 15px;
 }
-.reading h4 {
+.reading .relation-title {
   margin-bottom: 9px;
 }
 .reading .semantic summary {
@@ -1721,7 +1721,7 @@ footer {
 .semantic .evidence {
   flex-wrap: wrap;
 }
-.kind h4 {
+.kind .relation-title {
   font-weight: 770;
 }
 .item {
@@ -2052,7 +2052,7 @@ dialog h3 {
   .intro {
     padding: 18px;
   }
-  .entry h2,
+  .entry :is(h2, .headword),
   .thentry h2,
   .intro h2 {
     font-size: 32px;
@@ -2576,4 +2576,41 @@ dialog h3 {
 }
 .book {
   height: auto;
+}
+
+.entry .headword {
+  text-align: left;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+html.opening-word #view,
+html.opening-word footer {
+  display: none;
+}
+html.opening-word main,
+.entry-main {
+  min-height: calc(100svh - 76px);
+}
+html.opening-word body:not(.inside) main {
+  width: min(92%, 1100px);
+}
+html.opening-word body:not(.inside) #letters {
+  width: 100%;
+}
+body:not(.inside) > div.word-page #letters,
+body:not(.inside) > div.word-page #view {
+  width: 100%;
+}
+body:not(.inside) > div.word-page main {
+  width: min(92%, 1100px);
+}
+.bar .section-title {
+  margin: 0;
+  font-size: clamp(23px, 3vw, 28px);
+  font-weight: 570;
+  letter-spacing: -0.75px;
+}
+.semantic .kind h2.relation-title {
+  font: 770 14px var(--sans);
+  letter-spacing: 0;
 }

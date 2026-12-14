@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { fold } from "../domain/dictionary.mjs";
-import { link, queryLink } from "../application/routes.mjs";
+import { queryLink } from "../application/routes.mjs";
 import { useReader, Save, Chips, Bar, play } from "./Shared";
 function Highlight({ text, match }) {
   const n = match ? fold(text).indexOf(match) : -1;
@@ -15,7 +15,7 @@ function Highlight({ text, match }) {
   );
 }
 export function Rows({ ids, cursor }) {
-  const { dict, route } = useReader(),
+  const { dict, route, wordLink } = useReader(),
     { scope, limit, typing, more } = route;
   const match = fold(route.query),
     defs = scope === "d",
@@ -59,7 +59,7 @@ export function Rows({ ids, cursor }) {
               key={id}
               id={"choice" + index}
             >
-              <a href={scope === "t" ? queryLink("t", word) : link(id)}>
+              <a href={scope === "t" ? queryLink("t", word) : wordLink(id)}>
                 <b>
                   <Highlight text={word} match={defs ? "" : match} />
                 </b>

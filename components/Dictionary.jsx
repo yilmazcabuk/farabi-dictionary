@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState, useLayoutEffect } from "react";
+import { readerSlice } from "../application/entrySlice.mjs";
+import { wordPath } from "../application/seo.mjs";
+import { link } from "../application/routes.mjs";
 import { selectPage, destination } from "../application/selectPage.mjs";
 import { Reader } from "./Shared";
 import Header, { Search } from "./Header";
@@ -9,13 +12,23 @@ import Entry from "./Entry";
 import About from "./About";
 import Thesaurus from "./Thesaurus";
 import { Results } from "./Results";
-export default function Dictionary({ preview, load, usePreference, useRoute }) {
-  const route = useRoute(),
+export default function Dictionary({
+  preview,
+  initial,
+  load,
+  loadEntry,
+  usePreference,
+  useRoute,
+}) {
+  const [slice, changeSlice] = useState(initial);
+  const route = useRoute(initial?.id),
     [dict, set] = useState(null),
     [failed, fail] = useState(false);
   const [dark, theme] = usePreference("night", false),
     [saved, save] = usePreference("farabi", []),
     [recent, remember] = usePreference("recent", []);
+  const [mounted, ready] = useState(false);
+  useEffect(() => ready(true), []);
   const [cursor, point] = useState(-1);
   const [requested, request] = useState(false);
   const [pending, queue] = useState(null);
@@ -26,12 +39,58 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
     !route.query.trim() &&
     route.scope !== "t";
   const [labels, storeLabels] = usePreference("recent-labels", []);
+  const isWord = route.id != null && route.id < preview.count;
+  const compact = useMemo(
+    () => (slice && slice.id === route.id ? readerSlice(slice) : null),
+    [slice, route.id],
+  );
+  const single = preview.publicLinks && isWord;
   const needed =
-    requested || !atHome || recent.some((id, i) => labels[i]?.[0] !== id);
+    requested ||
+    (!atHome && !single) ||
+    (atHome && recent.some((id, i) => labels[i]?.[0] !== id));
+  const active = dict ?? compact;
+  const wordLink = (id) => {
+    const row = active?.entries[id];
+    return preview.publicLinks && row?.[2].length
+      ? wordPath(id, row[0])
+      : link(id);
+  };
   useEffect(() => {
-    if (dict) storeLabels(recent.map((id) => [id, dict.entries[id]?.[0]]));
+    if (!single || active) return;
+    let cancelled = false;
+    loadEntry(route.id)
+      .then((data) => {
+        if (!cancelled) changeSlice(data);
+      })
+      .catch(() => {
+        if (!cancelled) request(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [route.id, single, active, loadEntry]);
+  useEffect(() => {
+    if (single && active && location.hash.startsWith("#w/")) {
+      const target = wordLink(route.id);
+      if (target.startsWith("/")) {
+        history.replaceState({}, "", target);
+        document.title = active.entries[route.id][0] + " ne demek? | Farabi";
+      }
+    }
+  }, [single, active, route.id]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    if (active)
+      storeLabels(
+        recent.map((id) => [
+          id,
+          active.entries[id]?.[0] ?? labels.find(([n]) => n === id)?.[1],
+        ]),
+      );
     else if (!recent.length && labels.length) storeLabels([]);
-  }, [recent, dict]);
+  }, [recent, active, mounted]);
   useEffect(() => {
     if (needed && !dict)
       load()
@@ -39,21 +98,23 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
         .catch(() => fail(true));
   }, [needed, dict, load]);
   const page = useMemo(
-    () => (atHome ? { name: "home" } : selectPage(dict, route)),
-    [dict, route.scope, route.query, route.id, route.library, route.letter],
+    () => (atHome ? { name: "home" } : selectPage(active, route)),
+    [active, route.scope, route.query, route.id, route.library, route.letter],
   );
-  const home = atHome;
+  const home = atHome && !initial;
   useLayoutEffect(() => {
+    if (home && /^#w[/][0-9]+$/.test(location.hash)) return;
+    document.documentElement.classList.remove("inside", "opening-word", "dark");
     document.body.classList.toggle("inside", !home);
     document.body.classList.toggle("dark", dark);
   }, [home, dark]);
   useEffect(() => {
     point(-1);
-    if (page.name === "entry")
+    if (mounted && page.name === "entry")
       remember((prev) =>
         [page.id, ...prev.filter((i) => i !== page.id)].slice(0, 10),
       );
-  }, [page]);
+  }, [page, mounted]);
   useEffect(() => {
     if (cursor >= 0)
       document
@@ -84,9 +145,17 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
     if (dict) {
       queue(null);
       const url = destination(dict, route.scope, page, -1);
-      if (url) route.go(url);
+      navigate(url);
     }
   }, [pending, page, dict]);
+  function navigate(url) {
+    const id = url?.match(/^#w[/](\d+)$/)?.[1];
+    if (id && wordLink(+id).startsWith("/")) {
+      location.assign(wordLink(+id));
+      return;
+    }
+    if (url) route.go(url);
+  }
   function submit() {
     if (!dict) {
       queue({ query: route.query, scope: route.scope });
@@ -94,7 +163,7 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
     }
 
     const url = destination(dict, route.scope, page, cursor);
-    if (url) route.go(url);
+    navigate(url);
   }
   function content() {
     switch (page.name) {
@@ -107,6 +176,7 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
       case "results":
         return <Results {...page} cursor={cursor} />;
       case "home":
+        if (!preview.days) return <a href="/">Sözlük</a>;
         return (
           <Home
             recent={recent.flatMap((id, i) => {
@@ -131,7 +201,8 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
   return (
     <Reader.Provider
       value={{
-        dict,
+        dict: active,
+        wordLink,
         route,
         saved,
         toggle,
@@ -139,9 +210,9 @@ export default function Dictionary({ preview, load, usePreference, useRoute }) {
         prepare: () => request(true),
       }}
     >
-      <div onClick={route.follow}>
+      <div className={home ? "" : "inside"} onClick={route.follow}>
         <Header dark={dark} toggleTheme={() => theme(!dark)} />
-        <main>
+        <main className={isWord ? "entry-main" : undefined}>
           <Search home={home} submit={submit} move={move} cursor={cursor} />
           <div
             id="view"

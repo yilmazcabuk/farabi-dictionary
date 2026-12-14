@@ -1,5 +1,5 @@
 import { connections } from "../domain/dictionary.mjs";
-import { link, queryLink } from "../application/routes.mjs";
+import { queryLink } from "../application/routes.mjs";
 import { useReader, Chips, Save } from "./Shared";
 const labels = [
   "Zıt anlamlılar",
@@ -9,7 +9,7 @@ const labels = [
   "Tanımdaki karşılıklar",
 ];
 export function Relations({ id, full = false }) {
-  const { dict } = useReader(),
+  const { dict, wordLink } = useReader(),
     groups = connections(dict, id);
   const empty = !groups.some((x) => x.length);
   const indirect = ![0, 1, 4].some((i) => groups[i].length);
@@ -20,7 +20,7 @@ export function Relations({ id, full = false }) {
       <a
         key={id}
         className="chip"
-        href={full ? queryLink("t", word) : link(id)}
+        href={full ? queryLink("t", word) : wordLink(id)}
       >
         {word}
       </a>
@@ -28,7 +28,7 @@ export function Relations({ id, full = false }) {
     if (kind !== 2 && kind !== 4) return chip;
     const [i, n] = source;
     const cite = (
-      <a className={kind === 4 ? "cite" : ""} href={link(i)}>
+      <a className={kind === 4 ? "cite" : ""} href={wordLink(i)}>
         {dict.entries[i][0]} · {n + 1}. anlam
       </a>
     );
@@ -60,7 +60,7 @@ export function Relations({ id, full = false }) {
         .filter((k) => groups[k].length)
         .map((k) => (
           <section key={k} className={"kind k" + k}>
-            <h4>{labels[k]}</h4>
+            <h2 className="relation-title">{labels[k]}</h2>
             <div className="chips">
               {groups[k].map((item) => badge(item, k))}
             </div>
@@ -87,7 +87,7 @@ export function Relations({ id, full = false }) {
   );
 }
 export default function Thesaurus({ id, similar }) {
-  const { dict } = useReader();
+  const { dict, wordLink } = useReader();
   if (id == null)
     return (
       <article className="intro">
@@ -120,7 +120,7 @@ export default function Thesaurus({ id, similar }) {
           <Save id={id} label />
         </div>
         <h2>{word}</h2>
-        <a className="action" href={link(id)}>
+        <a className="action" href={wordLink(id)}>
           Sözlükte aç ({defs.length} anlam)
         </a>
         <Relations id={id} full />

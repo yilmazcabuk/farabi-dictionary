@@ -1,7 +1,10 @@
 export default {
   ...(process.env.VERCEL_ENV
     ? {
-        outputFileTracingIncludes: { "/kelime/*": ["./public/entries-v1.bin"] },
+        outputFileTracingIncludes: {
+          "/kelime/*": ["./public/*-v1.bin"],
+          "/entry/*": ["./public/*-v1.bin"],
+        },
       }
     : { output: "export" }),
   devIndicators: false,

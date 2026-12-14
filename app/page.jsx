@@ -24,6 +24,7 @@ export default function Page() {
   };
   const preview = {
     publicLinks: isPublic,
+    missing: entries.flatMap((entry, id) => (entry[2].length ? [] : [id])),
     count: entries.length,
     days: pool.map(pick),
     tiles: ["meltem", "gün batımı", "pusula"].map(pick),

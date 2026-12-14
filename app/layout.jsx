@@ -8,7 +8,14 @@ export const metadata = {
 };
 export default function Layout({ children }) {
   return (
-    <html lang="tr">
+    <html lang="tr" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(location.pathname==="/"&&/^#w[/][0-9]+$/.test(location.hash)){document.documentElement.classList.add('inside','opening-word')}try{if(localStorage.getItem('night')==='true')document.documentElement.classList.add('dark')}catch{}`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

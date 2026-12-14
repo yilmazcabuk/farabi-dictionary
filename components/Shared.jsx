@@ -46,13 +46,13 @@ export function Save({ id, label }) {
   );
 }
 export function Chips({ ids, th = false }) {
-  const { dict } = useReader();
+  const { dict, wordLink } = useReader();
   return (
     <div className="chips">
       {ids.map((id) => (
         <a
           className="chip"
-          href={th ? queryLink("t", dict.entries[id][0]) : link(id)}
+          href={th ? queryLink("t", dict.entries[id][0]) : wordLink(id)}
           key={id}
         >
           {dict.entries[id][0]}
@@ -65,7 +65,11 @@ export function Bar({ children, action }) {
   const { route, preview } = useReader();
   return (
     <div className="bar row">
-      <h3>{children}</h3>
+      {route.id != null ? (
+        <h2 className="section-title">{children}</h2>
+      ) : (
+        <h3>{children}</h3>
+      )}
       {action ?? (
         <button
           className="action"

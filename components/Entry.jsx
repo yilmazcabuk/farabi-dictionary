@@ -1,15 +1,18 @@
 import { useMemo, useState, useRef } from "react";
 import { wordPath } from "../application/seo.mjs";
 import { related } from "../domain/dictionary.mjs";
-import { link, queryLink } from "../application/routes.mjs";
+import { queryLink } from "../application/routes.mjs";
 import { Save, useReader, Bar, Chips, Icon, play } from "./Shared";
 import { Relations } from "./Thesaurus";
 export default function Entry({ id }) {
-  const { dict, preview } = useReader(),
+  const { dict, preview, wordLink } = useReader(),
     [word, page, defs] = dict.entries[id];
   const [status, set] = useState("Kopyala"),
     list = useRef(null);
-  const { phrases, near } = useMemo(() => related(dict, id), [dict, id]);
+  const { phrases, near } = useMemo(
+    () => dict.neighbors ?? related(dict, id),
+    [dict, id],
+  );
   async function copy(e) {
     play(e.currentTarget, [{ transform: "scale(.94)" }, { transform: "none" }]);
     try {
@@ -47,7 +50,7 @@ export default function Entry({ id }) {
           </button>
           <Save id={id} label />
         </div>
-        <h2>{word}</h2>
+        <h1 className="headword">{word}</h1>
         <div className="reading">
           <Relations id={id} />
           <ol ref={list}>
@@ -60,7 +63,7 @@ export default function Entry({ id }) {
                     text
                   ) : (
                     <>
-                      Bkz. <a href={link(target)}>{ref}</a>.
+                      Bkz. <a href={wordLink(target)}>{ref}</a>.
                     </>
                   )}
                 </li>
