@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 2026-12-14
+
+- Keep the header, search field and results aligned when the vertical scrollbar appears or disappears.
+
 ## 1.2.0 — 2026-12-14
 
 - Show a generated Turkish sentence for each of the 72,855 entries and include it when copying an entry.
