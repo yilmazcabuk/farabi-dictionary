@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2026-12-14
+
+- Replace generated sentences with attested usage for 22,221 entries. Hide the example section when there is no match.
+- Highlight the actual spelling or inflected form that occurs in the sentence.
+- Remove the old comparison phrases while retaining sense selection for ambiguous words.
+
 ## 1.2.1 — 2026-12-14
 
 - Keep the header, search field and results aligned when the vertical scrollbar appears or disappears.

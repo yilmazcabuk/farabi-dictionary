@@ -9,7 +9,7 @@ Use Node.js 22 or later with npm. The production build and tests were verified w
 - Run `npm ci` to install locked dependencies.
 - Run `npm run dev` to start the development server.
 - Run `npm test` to test dictionary rules, route compatibility, the data and layer boundaries.
-- Run `npm run build` and serve the contents of `out/` at the web root using HTTP. Serve both .bin files as ordinary binary files. Their gzip compression is decoded in the browser. Do not attach an extra Content-Encoding header unless the server compresses them again.
+- Run `npm run build` and serve the contents of `out/` at the web root using HTTP. Serve all three .bin files as ordinary binary files. Their gzip compression is decoded in the browser. Do not attach an extra Content-Encoding header unless the server compresses them again.
 
 For offline reading use the separately distributed standalone HTML edition. Changes to this Next.js app do not regenerate that edition.
 
@@ -37,9 +37,9 @@ All artwork is SVG. The panorama is preloaded at high priority. The book and fav
 
 ## Usage and comparison
 
-The reader generates one Turkish example per entry in domain/examples.mjs. Original sentences cover selected headwords. The other examples use stable, definition-sensitive sentence patterns. No examples are imported from external corpora. These examples can be repetitive or grammatically imperfect. They are separate from the extracted definitions and their search index.
+The optional examples-v1.bin file holds original text excerpts for 22,221 entry IDs. Each record contains the sentence, the starting character offset and the exclusive end offset of the highlighted word or inflection. The reader omits the block for missing IDs. Direct pages include only their own record. Local navigation loads the compressed data on demand. Sentence text stays separate from the search index. Automatic matches do not guarantee the intended word sense.
 
-The thesaurus overlays reciprocal editorial pairs from domain/thesaurus.mjs without replacing existing edges. Selected pairs have usage examples and one-based sense numbers for comparison. Recheck these numbers when editing definitions.
+The thesaurus overlays reciprocal editorial pairs from domain/thesaurus.mjs without replacing existing edges. Selected pairs have one-based sense numbers for comparison. Recheck these numbers when editing definitions.
 
 ## Search indexing
 
