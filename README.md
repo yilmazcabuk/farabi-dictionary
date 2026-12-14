@@ -35,6 +35,12 @@ The static home page renders with a small set of daily and discovery entries. Pu
 
 All artwork is SVG. The panorama is preloaded at high priority. The book and favicon are external SVGs, and the icons, gulls and water reflections use inline SVG. The font files use WOFF2.
 
+## Usage and comparison
+
+The reader generates one Turkish example per entry in domain/examples.mjs. Original sentences cover selected headwords. The other examples use stable, definition-sensitive sentence patterns. No examples are imported from external corpora. These examples can be repetitive or grammatically imperfect. They are separate from the extracted definitions and their search index.
+
+The thesaurus overlays reciprocal editorial pairs from domain/thesaurus.mjs without replacing existing edges. Selected pairs have usage examples and one-based sense numbers for comparison. Recheck these numbers when editing definitions.
+
 ## Search indexing
 
 Only deployments with `VERCEL_ENV=production` allow indexing. Set that environment variable for both build and runtime when testing the public version with `npm run build` and `npx next start`. Preview deployments and local static exports remain excluded from indexing. The canonical origin is configured in `infrastructure/site.mjs`.

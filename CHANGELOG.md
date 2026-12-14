@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 2026-12-14
+
+- Show a generated Turkish sentence for each of the 72,855 entries and include it when copying an entry.
+- Add 78 synonym or near-synonym pairs and 50 antonym pairs in both directions.
+- Compare related words with independent meaning selectors and paired usage examples for 35 combinations.
+
 ## 1.1.1 — 2026-12-14
 
 - Render the interactive word page with its definition immediately and prevent the home illustration from flashing on older word links.
