@@ -1,11 +1,21 @@
-import { readFileSync } from "node:fs";
-import { gunzipSync } from "node:zlib";
+import { readEntries } from "../infrastructure/server.mjs";
+import {
+  dictionaryName,
+  metadata as pageMetadata,
+  isPublic,
+} from "../infrastructure/site.mjs";
+
+export const metadata = pageMetadata(
+  dictionaryName,
+  "Farabi Büyük Türkçe Sözlük’te 72.855 kelime ve deyimin anlamlarını arayın. Eş ve zıt anlamlıları keşfedin, kelime kartlarıyla çalışın.",
+  "/",
+);
 import pool from "../domain/daily.json";
 import Client from "./Client";
 
 // Only daily and discovery entries are needed to render the home page.
 export default function Page() {
-  const entries = JSON.parse(gunzipSync(readFileSync("public/entries-v1.bin")));
+  const entries = readEntries();
   const ids = new Map(entries.map(([word], id) => [word, id]));
   const pick = (word) => {
     const id = ids.get(word),
@@ -13,6 +23,7 @@ export default function Page() {
     return [id, word, defs[0], defs.length];
   };
   const preview = {
+    publicLinks: isPublic,
     count: entries.length,
     days: pool.map(pick),
     tiles: ["meltem", "gün batımı", "pusula"].map(pick),
