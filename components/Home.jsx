@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { wordPath } from "../application/seo.mjs";
 import { link } from "../application/routes.mjs";
 import { Save, Icon, Bar, useReader } from "./Shared";
 const tiles = [
@@ -53,7 +54,12 @@ export default function Home({ recent, clear }) {
               </time>
             </div>
             <h2>
-              <a href={link(id)}>{word}</a>
+              <a
+                href={preview.publicLinks ? wordPath(id, word) : link(id)}
+                data-entry={id}
+              >
+                {word}
+              </a>
             </h2>
             <p>{definition}</p>
             <Save id={id} label />
@@ -65,7 +71,12 @@ export default function Home({ recent, clear }) {
             {tiles.map(([name, path], index) => {
               const [i, , , count] = preview.tiles[index];
               return (
-                <a className="tile" key={name} href={link(i)}>
+                <a
+                  className="tile"
+                  key={name}
+                  href={preview.publicLinks ? wordPath(i, name) : link(i)}
+                  data-entry={i}
+                >
                   <Icon path={path} />
                   <span>
                     {name}

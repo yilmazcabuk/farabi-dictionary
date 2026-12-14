@@ -1,0 +1,49 @@
+.word-page main,
+.word-page nav,
+.word-page footer {
+  max-width: 920px;
+  width: 92%;
+  margin-inline: auto;
+}
+.word-page main {
+  padding-top: clamp(24px, 5vw, 60px);
+}
+.word-page h1 {
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: clamp(32px, 5vw, 54px);
+  margin: 14px 0 22px;
+}
+.word-page h2 {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+  margin: 26px 0 16px;
+}
+.word-page .primary {
+  margin-top: 22px;
+  color: white;
+  text-decoration: none;
+  display: inline-flex;
+}
+.word-page nav {
+  display: flex;
+  gap: 20px;
+  height: 72px;
+  padding: 0;
+}
+.word-page nav a {
+  height: auto;
+}
+@media (max-width: 500px) {
+  .word-page nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .word-page nav .brand {
+    font-size: 25px;
+  }
+}
+
+body:not(.inside) .word-page main {
+  width: min(92%, 920px);
+}

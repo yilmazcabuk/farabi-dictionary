@@ -40,10 +40,10 @@ export function useRoute() {
     if (!live) scrollTo(0, 0);
   }
   function follow(e) {
-    const a = e.target.closest('a[href^="#"]');
+    const a = e.target.closest('a[href^="#"],a[data-entry]');
     if (!a || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
     e.preventDefault();
-    go(a.getAttribute("href"));
+    go(a.dataset.entry ? "#w/" + a.dataset.entry : a.getAttribute("href"));
   }
   return {
     ...parseRoute(hash),

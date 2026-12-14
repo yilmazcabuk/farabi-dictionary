@@ -1,10 +1,11 @@
 import { useMemo, useState, useRef } from "react";
+import { wordPath } from "../application/seo.mjs";
 import { related } from "../domain/dictionary.mjs";
 import { link, queryLink } from "../application/routes.mjs";
 import { Save, useReader, Bar, Chips, Icon, play } from "./Shared";
 import { Relations } from "./Thesaurus";
 export default function Entry({ id }) {
-  const { dict } = useReader(),
+  const { dict, preview } = useReader(),
     [word, page, defs] = dict.entries[id];
   const [status, set] = useState("Kopyala"),
     list = useRef(null);
@@ -35,6 +36,11 @@ export default function Entry({ id }) {
           <small>
             PDF · s. {page} · {defs.length} anlam
           </small>
+          {preview.publicLinks && defs.length > 0 && (
+            <a className="action" href={wordPath(id, word)}>
+              Kalıcı bağlantı
+            </a>
+          )}
           <button id="copy" className="action" onClick={copy}>
             <Icon path="M9 9h12v12H9zM5 15H3V3h12v2" />
             {status}
