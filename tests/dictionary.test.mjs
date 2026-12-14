@@ -48,7 +48,7 @@ test("all relationships have matching reverse edges and valid citations", () => 
       count++;
     }
   }
-  assert.equal(count, 46780);
+  assert.equal(count, 46780 + 2 * 128);
   assert.ok(
     connections(d, find("hızlı"))[0].some((x) => x.id === find("yavaş")),
   );
@@ -166,4 +166,40 @@ test("interrupted definition indexing returns complete results", () => {
   assert.deepEqual(tiny.search("dunya", "d"), [0, 1]);
   assert.deepEqual(tiny.search("şehir", "d"), [2]);
   assert.equal(tiny.prepareDefinitions(10), true);
+});
+import { exampleFor } from "../domain/examples.mjs";
+import { synonyms, antonyms, usage, examples } from "../domain/thesaurus.mjs";
+test("all headwords have a stable example with a complete sentence", () => {
+  for (const row of d.entries) {
+    const sentence = exampleFor(row);
+    const word =
+      row[0]
+        .replace(/\([^()]*\)/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .split(" / ")[0] || row[0];
+    assert.ok(sentence.includes(word), row[0]);
+    assert.match(sentence, /[.!?]$/);
+    assert.doesNotMatch(sentence, /@|undefined|null|\[|\]/);
+    assert.equal(sentence, exampleFor(row));
+  }
+});
+test("editorial pairs resolve in both directions and examples follow the selection", () => {
+  for (const [kind, pairs] of [antonyms, synonyms].entries()) {
+    for (const [a, b] of pairs) {
+      assert.equal(d.relations[find(a)][find(b)][0], kind);
+      assert.equal(d.relations[find(b)][find(a)][0], kind);
+    }
+  }
+  assert.deepEqual(
+    usage("hafif", "ağır").map((x) => x.text),
+    ["hafif bir valiz", "ağır bir valiz"],
+  );
+  for (const [a, b] of examples) {
+    const [first, second] = usage(a, b);
+    assert.ok(d.entries[find(a)][2][first.index], a);
+    assert.ok(d.entries[find(b)][2][second.index], b);
+    assert.ok(d.relations[find(a)][find(b)], a + " " + b);
+  }
+  assert.equal(usage("ağır", "yavaş")[0].text, "ağır adımlarla");
 });

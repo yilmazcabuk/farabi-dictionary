@@ -37,6 +37,10 @@ export default function About() {
           bir anlamı için geçerli olabilir. Liste eksik olabilir.
           <br />
           <br />
+          Örnek cümleler otomatik olarak üretilmiştir. Anlam ve dil bilgisi
+          hataları içerebilir.
+          <br />
+          <br />
           Ücretsizdir. Kaydedilenler ve son açtığınız maddeler bu tarayıcıda
           saklanır.
         </small>

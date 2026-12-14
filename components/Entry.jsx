@@ -1,4 +1,5 @@
 import { useMemo, useState, useRef } from "react";
+import { exampleFor } from "../domain/examples.mjs";
 import { wordPath } from "../application/seo.mjs";
 import { related } from "../domain/dictionary.mjs";
 import { queryLink } from "../application/routes.mjs";
@@ -7,6 +8,8 @@ import { Relations } from "./Thesaurus";
 export default function Entry({ id }) {
   const { dict, preview, wordLink } = useReader(),
     [word, page, defs] = dict.entries[id];
+  const sentence = exampleFor(dict.entries[id]);
+  const start = sentence.indexOf(word);
   const [status, set] = useState("Kopyala"),
     list = useRef(null);
   const { phrases, near } = useMemo(
@@ -20,6 +23,7 @@ export default function Entry({ id }) {
         [
           word,
           ...defs.map((d, j) => j + 1 + ". " + d),
+          "Örnek cümle — " + sentence,
           "Farabi, Büyük Türkçe Sözlük, s. " + page,
         ].join("\n"),
       );
@@ -53,23 +57,39 @@ export default function Entry({ id }) {
         <h1 className="headword">{word}</h1>
         <div className="reading">
           <Relations id={id} />
-          <ol ref={list}>
-            {defs.map((text, n) => {
-              const ref = text.match(/^Bkz\. (.+?)\.?$/)?.[1],
-                target = dict.lookup.get(ref);
-              return (
-                <li key={n}>
-                  {target == null ? (
-                    text
-                  ) : (
-                    <>
-                      Bkz. <a href={wordLink(target)}>{ref}</a>.
-                    </>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+          <div ref={list}>
+            <div className="usage">
+              <span>Örnek cümle</span>
+              <p>
+                {start < 0 ? (
+                  sentence
+                ) : (
+                  <>
+                    {sentence.slice(0, start)}
+                    <strong>{word}</strong>
+                    {sentence.slice(start + word.length)}
+                  </>
+                )}
+              </p>
+            </div>
+            <ol>
+              {defs.map((text, n) => {
+                const ref = text.match(/^Bkz\. (.+?)\.?$/)?.[1],
+                  target = dict.lookup.get(ref);
+                return (
+                  <li key={n}>
+                    {target == null ? (
+                      text
+                    ) : (
+                      <>
+                        Bkz. <a href={wordLink(target)}>{ref}</a>.
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
         {!defs.length && "Kaynakta tanım bulunmuyor."}
       </article>

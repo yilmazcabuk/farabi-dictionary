@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { usage } from "../domain/thesaurus.mjs";
 import { connections } from "../domain/dictionary.mjs";
 import { queryLink } from "../application/routes.mjs";
 import { useReader, Chips, Save } from "./Shared";
@@ -8,6 +10,71 @@ const labels = [
   "Ayrıca bakınız",
   "Tanımdaki karşılıklar",
 ];
+function Meaning({ id, example, source }) {
+  const { dict, wordLink } = useReader();
+  const [word, , defs] = dict.entries[id];
+  const primary = example?.index ?? (source?.[0] === id ? source[1] : 0);
+  const [sense, choose] = useState(primary);
+  return (
+    <div className="sense">
+      <a href={wordLink(id)}>{word}</a>
+      {example && primary === sense && <blockquote>{example.text}</blockquote>}
+      {defs.length > 1 && (
+        <select
+          aria-label={word + " için anlam seç"}
+          value={sense}
+          onChange={(e) => choose(Number(e.target.value))}
+        >
+          {defs.map((_, i) => (
+            <option key={i} value={i}>
+              {i + 1}. anlam
+            </option>
+          ))}
+        </select>
+      )}
+      <p>{defs[sense] || "Kaynakta tanım bulunmuyor."}</p>
+    </div>
+  );
+}
+function Compare({ id, groups }) {
+  const { dict } = useReader();
+  const kinds = [1, 0, 4, 3, 2].filter((k) => groups[k].length);
+  const [target, setTarget] = useState(groups[kinds[0]][0].id);
+  const kind = kinds.find((k) => groups[k].some((x) => x.id === target));
+  const { source } = groups[kind].find((x) => x.id === target);
+  const pair = usage(dict.entries[id][0], dict.entries[target][0]);
+  return (
+    <section className="compare">
+      <label>
+        Karşılaştır
+        <select
+          value={target}
+          onChange={(e) => setTarget(Number(e.target.value))}
+        >
+          {kinds.map((k) => (
+            <optgroup key={k} label={labels[k]}>
+              {groups[k].map((x) => (
+                <option key={x.id} value={x.id}>
+                  {dict.entries[x.id][0]}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <small>
+        {labels[kind]} ·{" "}
+        {pair
+          ? "Örnek kullanımlar ve sözlük anlamları"
+          : "Anlamlar bağlama göre değişebilir."}
+      </small>
+      <div className="contrast" key={target}>
+        <Meaning id={id} example={pair?.[0]} source={source} />
+        <Meaning id={target} example={pair?.[1]} source={source} />
+      </div>
+    </section>
+  );
+}
 export function Relations({ id, full = false }) {
   const { dict, wordLink } = useReader(),
     groups = connections(dict, id);
@@ -66,6 +133,12 @@ export function Relations({ id, full = false }) {
             </div>
           </section>
         ))}
+      {full && !empty && <Compare id={id} groups={groups} />}
+      {!full && (
+        <a className="action" href={queryLink("t", dict.entries[id][0])}>
+          Anlamları karşılaştır →
+        </a>
+      )}
       {groups[2].length > 0 && (
         <details open={full && indirect}>
           <summary>
@@ -94,11 +167,11 @@ export default function Thesaurus({ id, similar }) {
         <span className="tag">ANLAM SÖZLÜĞÜ</span>
         <h2>Eş ve zıt anlamlılar</h2>
         <p>
-          Bir kelime arayın veya anlam ilişkilerini keşfetmek için bir örnek
-          seçin.
+          Bir kelime arayın, ardından ilişkili kelimelerin anlamlarını yan yana
+          karşılaştırın.
         </p>
         <div className="pairs">
-          {["hızlı", "güzel", "mutlu", "büyük", "ak", "dost"].map((word) => {
+          {["hızlı", "güzel", "ağır", "açık", "ince", "güç"].map((word) => {
             const opposite = connections(dict, dict.lookup.get(word))[0][0];
             return (
               <a key={word} href={queryLink("t", word)}>

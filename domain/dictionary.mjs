@@ -1,3 +1,4 @@
+import { supplement } from "./thesaurus.mjs";
 const unicodeFold = (s) =>
   s
     .trim()
@@ -127,7 +128,7 @@ export function createDictionary(entries, relations) {
 
   return {
     entries,
-    relations,
+    relations: supplement(relations,lookup),
     ids,
     keys,
     lookup,

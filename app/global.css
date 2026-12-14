@@ -2614,3 +2614,110 @@ body:not(.inside) > div.word-page main {
   font: 770 14px var(--sans);
   letter-spacing: 0;
 }
+
+.usage {
+  border-left: 3px solid var(--green);
+  padding: 10px 18px;
+  margin: 0 0 18px;
+  background: var(--panel);
+  border-radius: 0 12px 12px 0;
+}
+.usage span,
+.compare small {
+  font: 600 13px/1.5 var(--sans, Arial);
+  color: var(--green);
+}
+.usage p,
+.sense blockquote {
+  font: italic 20px/1.5 var(--serif);
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.usage strong {
+  color: var(--green);
+}
+.compare {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 22px 0;
+  background: var(--bg);
+}
+.compare label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+  flex-wrap: wrap;
+}
+.compare select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: var(--white);
+  max-width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+.compare label select {
+  min-width: 0;
+  flex: 1 1 150px;
+  color: var(--green);
+}
+.compare small {
+  display: block;
+  margin: 10px 0 14px;
+}
+.contrast {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.sense {
+  padding: 16px;
+  background: var(--white);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.sense > a {
+  display: block;
+  font: 600 23px var(--serif);
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.sense select {
+  font-size: 14px;
+  margin: 12px 0 2px;
+}
+.sense blockquote {
+  font-size: 18px;
+  margin: 12px 0 0;
+}
+.semantic .sense p {
+  color: var(--ink);
+  font: 18px/1.5 var(--serif);
+  margin-bottom: 0;
+}
+.reading .semantic > .action {
+  margin: 4px 0 12px;
+}
+@media (max-width: 600px) {
+  .contrast {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare {
+    padding: 12px;
+  }
+  .usage p {
+    font-size: 18px;
+  }
+  .sense {
+    padding: 12px;
+  }
+  .compare select {
+    font-size: 16px;
+  }
+}
