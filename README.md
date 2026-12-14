@@ -1,6 +1,6 @@
 # Farabi
 
-Turkish dictionary and thesaurus built with Next.js App Router and React. The production build is a static export. It needs neither a database nor a server-side runtime.
+Turkish dictionary and thesaurus built with Next.js App Router and React. The homepage is static. The Vercel deployment generates additional dictionary pages on demand. The standalone static export does not require a database or server runtime.
 
 ## Development
 
@@ -34,6 +34,12 @@ Preserve the browser keys `farabi`, `recent` and `night`. Old URLs use #w/ID, #s
 The static home page renders with a small set of daily and discovery entries. Full data loads when the search box is focused, a dictionary view opens, or older history needs labels. The recent-labels key keeps up to ten local names for return visits. Turkish letter navigation uses separate buckets for I and İ. Word and definition searches each keep one ordered candidate list, reused only when the next normalized query extends the previous one. Phrase search checks compound headwords. The browser adapter schedules definition indexing in short idle batches when supported. Opening definition search early finishes the same index synchronously. The optimized normalization path is checked against the original Unicode implementation for every headword and definition in the test suite.
 
 All artwork is SVG. The panorama is preloaded at high priority. The book and favicon are external SVGs, and the icons, gulls and water reflections use inline SVG. The font files use WOFF2.
+
+## Search indexing
+
+Only deployments with `VERCEL_ENV=production` allow indexing. Set that environment variable for both build and runtime when testing the public version with `npm run build` and `npx next start`. Preview deployments and local static exports remain excluded from indexing. The canonical origin is configured in `infrastructure/site.mjs`.
+
+The sitemap index at `/sitemap.xml` references files of up to 25,000 URLs each. Word pages include a stable numeric entry ID and a Turkish spelling normalized for URLs. Invalid slugs and headwords without definitions return 404. The app keeps its existing hash routes for interactive searches and bookmarks. The static export includes four example word pages and uses hash links throughout.
 
 ## Releases
 

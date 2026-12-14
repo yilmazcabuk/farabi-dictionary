@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-14
+
+- Allow search engines to index the public Vercel production site while excluding private and preview builds.
+- Add permanent Turkish word pages with definitions, source references, canonical URLs, and DefinedTerm structured data.
+- Publish a sitemap index covering the homepage and all 72,840 defined headwords. Preserve existing hash links and saved entry IDs.
+
 ## 1.0.0 — 2026-12-14
 
 First GitHub release of Farabi, a Turkish dictionary and thesaurus.
