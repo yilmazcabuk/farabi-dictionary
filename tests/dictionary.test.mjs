@@ -167,39 +167,46 @@ test("interrupted definition indexing returns complete results", () => {
   assert.deepEqual(tiny.search("şehir", "d"), [2]);
   assert.equal(tiny.prepareDefinitions(10), true);
 });
-import { exampleFor } from "../domain/examples.mjs";
-import { synonyms, antonyms, usage, examples } from "../domain/thesaurus.mjs";
-test("all headwords have a stable example with a complete sentence", () => {
-  for (const row of d.entries) {
-    const sentence = exampleFor(row);
-    const word =
-      row[0]
-        .replace(/\([^()]*\)/g, "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .split(" / ")[0] || row[0];
-    assert.ok(sentence.includes(word), row[0]);
-    assert.match(sentence, /[.!?]$/);
-    assert.doesNotMatch(sentence, /@|undefined|null|\[|\]/);
-    assert.equal(sentence, exampleFor(row));
+import {
+  synonyms,
+  antonyms,
+  comparisonSenses,
+  pairSenses,
+} from "../domain/thesaurus.mjs";
+test("attested sentences have complete matches and valid entry IDs", () => {
+  const examples = data("examples");
+  assert.equal(Object.keys(examples).length, 22221);
+  assert.equal(examples[find("züyuf akçe")], undefined);
+  for (const [id, [text, start, end]] of Object.entries(examples)) {
+    const word = d.entries[id][0].toLocaleLowerCase("tr");
+    const match = text.slice(start, end).toLocaleLowerCase("tr");
+    assert.match(text, /[.!?]$/);
+    assert.ok(start >= 0 && end > start && end <= text.length);
+    assert.doesNotMatch(text[start - 1] ?? "", /\p{L}/u);
+    assert.doesNotMatch(text[end] ?? "", /\p{L}/u);
+    assert.ok(
+      match === word ||
+        match.startsWith(word + "lar") ||
+        match.startsWith(word + "ler") ||
+        (/m[ae]k$/.test(word) &&
+          match.startsWith(word.slice(0, -3).replace(/[ae]$/, ""))),
+      word + " / " + match,
+    );
   }
 });
-test("editorial pairs resolve in both directions and examples follow the selection", () => {
+test("editorial pairs resolve in both directions with the selected senses", () => {
   for (const [kind, pairs] of [antonyms, synonyms].entries()) {
     for (const [a, b] of pairs) {
       assert.equal(d.relations[find(a)][find(b)][0], kind);
       assert.equal(d.relations[find(b)][find(a)][0], kind);
     }
   }
-  assert.deepEqual(
-    usage("hafif", "ağır").map((x) => x.text),
-    ["hafif bir valiz", "ağır bir valiz"],
-  );
-  for (const [a, b] of examples) {
-    const [first, second] = usage(a, b);
-    assert.ok(d.entries[find(a)][2][first.index], a);
-    assert.ok(d.entries[find(b)][2][second.index], b);
+  for (const [a, b] of pairSenses) {
+    const [first, second] = comparisonSenses(a, b);
+    assert.ok(d.entries[find(a)][2][first], a);
+    assert.ok(d.entries[find(b)][2][second], b);
+    assert.deepEqual(comparisonSenses(b, a), [second, first]);
     assert.ok(d.relations[find(a)][find(b)], a + " " + b);
   }
-  assert.equal(usage("ağır", "yavaş")[0].text, "ağır adımlarla");
+  assert.deepEqual(comparisonSenses("ağır", "yavaş"), [8, 0]);
 });

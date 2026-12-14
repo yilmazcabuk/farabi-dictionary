@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usage } from "../domain/thesaurus.mjs";
+import { comparisonSenses } from "../domain/thesaurus.mjs";
 import { connections } from "../domain/dictionary.mjs";
 import { queryLink } from "../application/routes.mjs";
 import { useReader, Chips, Save } from "./Shared";
@@ -10,15 +10,14 @@ const labels = [
   "Ayrıca bakınız",
   "Tanımdaki karşılıklar",
 ];
-function Meaning({ id, example, source }) {
+function Meaning({ id, initialSense, source }) {
   const { dict, wordLink } = useReader();
   const [word, , defs] = dict.entries[id];
-  const primary = example?.index ?? (source?.[0] === id ? source[1] : 0);
+  const primary = initialSense ?? (source?.[0] === id ? source[1] : 0);
   const [sense, choose] = useState(primary);
   return (
     <div className="sense">
       <a href={wordLink(id)}>{word}</a>
-      {example && primary === sense && <blockquote>{example.text}</blockquote>}
       {defs.length > 1 && (
         <select
           aria-label={word + " için anlam seç"}
@@ -42,7 +41,7 @@ function Compare({ id, groups }) {
   const [target, setTarget] = useState(groups[kinds[0]][0].id);
   const kind = kinds.find((k) => groups[k].some((x) => x.id === target));
   const { source } = groups[kind].find((x) => x.id === target);
-  const pair = usage(dict.entries[id][0], dict.entries[target][0]);
+  const pair = comparisonSenses(dict.entries[id][0], dict.entries[target][0]);
   return (
     <section className="compare">
       <label>
@@ -62,15 +61,10 @@ function Compare({ id, groups }) {
           ))}
         </select>
       </label>
-      <small>
-        {labels[kind]} ·{" "}
-        {pair
-          ? "Örnek kullanımlar ve sözlük anlamları"
-          : "Anlamlar bağlama göre değişebilir."}
-      </small>
+      <small>{labels[kind]} · Anlamlar bağlama göre değişebilir.</small>
       <div className="contrast" key={target}>
-        <Meaning id={id} example={pair?.[0]} source={source} />
-        <Meaning id={target} example={pair?.[1]} source={source} />
+        <Meaning id={id} initialSense={pair?.[0]} source={source} />
+        <Meaning id={target} initialSense={pair?.[1]} source={source} />
       </div>
     </section>
   );

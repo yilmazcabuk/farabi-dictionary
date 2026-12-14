@@ -1,15 +1,27 @@
-import { useMemo, useState, useRef } from "react";
-import { exampleFor } from "../domain/examples.mjs";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { wordPath } from "../application/seo.mjs";
 import { related } from "../domain/dictionary.mjs";
 import { queryLink } from "../application/routes.mjs";
 import { Save, useReader, Bar, Chips, Icon, play } from "./Shared";
 import { Relations } from "./Thesaurus";
-export default function Entry({ id }) {
+export default function Entry({ id, initialExample, loadExample }) {
   const { dict, preview, wordLink } = useReader(),
     [word, page, defs] = dict.entries[id];
-  const sentence = exampleFor(dict.entries[id]);
-  const start = sentence.indexOf(word);
+  const [loaded, setLoaded] = useState(null);
+  useEffect(() => {
+    if (initialExample !== undefined) return;
+    let cancelled = false;
+    loadExample(id)
+      .then((value) => {
+        if (!cancelled) setLoaded(value);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [id, initialExample, loadExample]);
+  const example = initialExample === undefined ? loaded : initialExample;
+  const [sentence, start, end] = example ?? [];
   const [status, set] = useState("Kopyala"),
     list = useRef(null);
   const { phrases, near } = useMemo(
@@ -23,7 +35,7 @@ export default function Entry({ id }) {
         [
           word,
           ...defs.map((d, j) => j + 1 + ". " + d),
-          "Örnek cümle — " + sentence,
+          ...(sentence ? ["Örnek cümle — " + sentence] : []),
           "Farabi, Büyük Türkçe Sözlük, s. " + page,
         ].join("\n"),
       );
@@ -58,20 +70,16 @@ export default function Entry({ id }) {
         <div className="reading">
           <Relations id={id} />
           <div ref={list}>
-            <div className="usage">
-              <span>Örnek cümle</span>
-              <p>
-                {start < 0 ? (
-                  sentence
-                ) : (
-                  <>
-                    {sentence.slice(0, start)}
-                    <strong>{word}</strong>
-                    {sentence.slice(start + word.length)}
-                  </>
-                )}
-              </p>
-            </div>
+            {sentence && (
+              <div className="usage">
+                <span>Örnek cümle</span>
+                <p>
+                  {sentence.slice(0, start)}
+                  <strong>{sentence.slice(start, end)}</strong>
+                  {sentence.slice(end)}
+                </p>
+              </div>
+            )}
             <ol>
               {defs.map((text, n) => {
                 const ref = text.match(/^Bkz\. (.+?)\.?$/)?.[1],

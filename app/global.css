@@ -2635,8 +2635,7 @@ body:not(.inside) > div.word-page main {
   font: 600 13px/1.5 var(--sans, Arial);
   color: var(--green);
 }
-.usage p,
-.sense blockquote {
+.usage p {
   font: italic 20px/1.5 var(--serif);
   margin: 5px 0;
   overflow-wrap: anywhere;
@@ -2699,10 +2698,6 @@ body:not(.inside) > div.word-page main {
 .sense select {
   font-size: 14px;
   margin: 12px 0 2px;
-}
-.sense blockquote {
-  font-size: 18px;
-  margin: 12px 0 0;
 }
 .semantic .sense p {
   color: var(--ink);

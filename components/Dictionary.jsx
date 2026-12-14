@@ -17,6 +17,7 @@ export default function Dictionary({
   initial,
   load,
   loadEntry,
+  loadExample,
   usePreference,
   useRoute,
 }) {
@@ -168,7 +169,14 @@ export default function Dictionary({
   function content() {
     switch (page.name) {
       case "entry":
-        return <Entry key={page.id} id={page.id} />;
+        return (
+          <Entry
+            key={page.id}
+            id={page.id}
+            initialExample={compact?.example}
+            loadExample={loadExample}
+          />
+        );
       case "library":
         return <Library />;
       case "thesaurus":

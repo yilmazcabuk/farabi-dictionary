@@ -12,7 +12,7 @@ export function sitemapParts() {
 }
 import { createDictionary } from "../domain/dictionary.mjs";
 import { entrySlice } from "../application/entrySlice.mjs";
-let dictionary;
+let dictionary, examples;
 export function singleEntry(id) {
   dictionary ??= createDictionary(
     readEntries(),
@@ -20,5 +20,10 @@ export function singleEntry(id) {
       gunzipSync(readFileSync(process.cwd() + "/public/relations-v1.bin")),
     ),
   );
-  return entrySlice(dictionary, id);
+  const entry = entrySlice(dictionary, id);
+  if (!entry) return null;
+  examples ??= JSON.parse(
+    gunzipSync(readFileSync(process.cwd() + "/public/examples-v1.bin")),
+  );
+  return { ...entry, example: examples[id] ?? null };
 }

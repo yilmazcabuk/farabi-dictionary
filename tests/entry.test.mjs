@@ -51,3 +51,12 @@ test("direct word pages carry the same references, senses and links as search", 
       assert.equal(slice.entries[target][0], dict.entries[target][0]);
   }
 });
+
+import { singleEntry } from "../infrastructure/server.mjs";
+test("direct reader includes only the matching sentence or null", () => {
+  const record = singleEntry(26328);
+  const [text, a, b] = record.example;
+  assert.equal(text.slice(a, b), "gün batımı");
+  assert.equal(singleEntry(72854).example, null);
+  assert.equal(singleEntry(99999), null);
+});

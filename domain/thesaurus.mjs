@@ -146,62 +146,34 @@ export function supplement(relations, lookup) {
   return result;
 }
 
-// Paired examples are editorial, never quotations from the source.
-export const examples = [
-  ["ağır", "hafif", "ağır bir valiz", "hafif bir valiz"],
-  ["ağır", "yavaş", "ağır adımlarla", "yavaş adımlarla", 9, 1],
-  ["ağır", "hızlı", "ağır adımlarla", "hızlı adımlarla", 9, 1],
-  ["açık", "kapalı", "açık bir kapı", "kapalı bir kapı"],
-  ["açık", "koyu", "açık mavi", "koyu mavi", 11, 2],
-  ["açık", "net", "açık bir yanıt", "net bir yanıt", 8, 4],
-  ["açık", "gizli", "açık oylama", "gizli oylama", 9, 2],
-  ["ince", "kalın", "ince bir ip", "kalın bir ip"],
-  ["ince", "nazik", "ince bir davranış", "nazik bir davranış", 5, 1],
-  ["ince", "kaba", "ince bir davranış", "kaba bir davranış", 5, 4],
-  ["sıcak", "soğuk", "sıcak çay", "soğuk çay"],
-  ["sıcak", "içten", "sıcak bir karşılama", "içten bir karşılama", 3, 1],
-  ["yüz", "surat", "yüz ifadesi", "surat ifadesi", 4, 1],
-  ["yüz", "çehre", "tanıdık bir yüz", "tanıdık bir çehre", 4, 1],
-  ["güç", "kuvvet", "kas gücü", "kas kuvveti", 4, 1],
-  ["güç", "zor", "güç bir karar", "zor bir karar", 2, 2],
-  ["güç", "kolay", "güç bir görev", "kolay bir görev"],
-  ["büyük", "iri", "büyük taneli üzüm", "iri taneli üzüm"],
-  ["büyük", "mühim", "büyük bir mesele", "mühim bir mesele", 6, 1],
-  ["küçük", "önemsiz", "küçük bir ayrıntı", "önemsiz bir ayrıntı", 5, 1],
-  ["tatlı", "hoş", "tatlı bir ses", "hoş bir ses", 3, 1],
-  ["sert", "katı", "sert bir tutum", "katı bir tutum", 8, 2],
-  ["sert", "yumuşak", "sert bir yastık", "yumuşak bir yastık"],
-  ["doğru", "yanlış", "doğru cevap", "yanlış cevap", 5, 1],
-  ["doğru", "eğri", "doğru bir çizgi", "eğri bir çizgi"],
-  ["parlak", "mat", "parlak yüzey", "mat yüzey"],
-  ["parlak", "başarılı", "parlak bir öğrenci", "başarılı bir öğrenci", 3, 1],
-  ["hızlı", "çabuk", "hızlı bir çözüm", "çabuk bir çözüm"],
-  ["hızlı", "yavaş", "hızlı bir tren", "yavaş bir tren"],
-  ["güzel", "hoş", "güzel bir koku", "hoş bir koku", 2, 1],
-  ["güzel", "çirkin", "güzel bir davranış", "çirkin bir davranış", 5, 1],
-  ["mutlu", "mutsuz", "mutlu bir çocuk", "mutsuz bir çocuk"],
-  [
-    "yol",
-    "yöntem",
-    "farklı bir yol denemek",
-    "farklı bir yöntem denemek",
-    7,
-    1,
-  ],
-  ["kalp", "yürek", "iyi kalpli", "iyi yürekli", 3, 5],
-  ["ak", "beyaz", "ak saçlar", "beyaz saçlar"],
+// One-based sense selections for ambiguous pairs.
+export const pairSenses = [
+  ["ağır", "yavaş", 9, 1],
+  ["ağır", "hızlı", 9, 1],
+  ["açık", "koyu", 11, 2],
+  ["açık", "net", 8, 4],
+  ["açık", "gizli", 9, 2],
+  ["ince", "nazik", 5, 1],
+  ["ince", "kaba", 5, 4],
+  ["sıcak", "içten", 3, 1],
+  ["yüz", "surat", 4, 1],
+  ["yüz", "çehre", 4, 1],
+  ["güç", "kuvvet", 4, 1],
+  ["güç", "zor", 2, 2],
+  ["büyük", "mühim", 6, 1],
+  ["küçük", "önemsiz", 5, 1],
+  ["tatlı", "hoş", 3, 1],
+  ["sert", "katı", 8, 2],
+  ["doğru", "yanlış", 5, 1],
+  ["parlak", "başarılı", 3, 1],
+  ["güzel", "hoş", 2, 1],
+  ["güzel", "çirkin", 5, 1],
+  ["yol", "yöntem", 7, 1],
+  ["kalp", "yürek", 3, 5],
 ];
-export function usage(left, right) {
-  for (const [a, b, x, y, first = 1, second = 1] of examples) {
-    if (left === a && right === b)
-      return [
-        { text: x, index: first - 1 },
-        { text: y, index: second - 1 },
-      ];
-    if (left === b && right === a)
-      return [
-        { text: y, index: second - 1 },
-        { text: x, index: first - 1 },
-      ];
+export function comparisonSenses(left, right) {
+  for (const [a, b, x, y] of pairSenses) {
+    if (left === a && right === b) return [x - 1, y - 1];
+    if (left === b && right === a) return [y - 1, x - 1];
   }
 }

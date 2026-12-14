@@ -41,3 +41,13 @@ export async function loadEntry(id) {
   if (data.id !== id) throw Error("Unexpected entry");
   return data;
 }
+
+let examples;
+// Only needed for in-app navigation without a server-rendered record.
+export async function loadExample(id) {
+  examples ??= fetchData("examples").catch((error) => {
+    examples = null;
+    throw error;
+  });
+  return (await examples)[id] ?? null;
+}
