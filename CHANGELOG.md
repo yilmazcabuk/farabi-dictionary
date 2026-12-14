@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-14
+
+- Render the interactive word page with its definition immediately and prevent the home illustration from flashing on older word links.
+- Load just the requested entry and its related links until a search or collection needs the full dictionary.
+- Use permanent links for defined words while preserving bookmarks and browser history.
+
 ## 1.1.0 — 2026-12-14
 
 - Allow search engines to index the public Vercel production site while excluding private and preview builds.
