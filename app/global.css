@@ -9,7 +9,7 @@ html {
 * {
   box-sizing: border-box;
 }
-body {
+html {
   --bg: #faf9f4;
   --ink: #192f2d;
   --green: #126355;
@@ -17,6 +17,9 @@ body {
   --line: #d9dfd8;
   --panel: #e3eee7;
   --white: white;
+  background: var(--bg);
+}
+body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -24,7 +27,7 @@ body {
     16px Arial,
     sans-serif;
 }
-body.dark {
+html.dark {
   --bg: #142220;
   --ink: #f4f3e9;
   --green: #8adac2;
@@ -1271,7 +1274,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
     U+2215, U+FEFF, U+FFFD;
 }
-body {
+html {
   --bg: #fbfaf6;
   --ink: #143834;
   --green: #116656;
@@ -1280,10 +1283,12 @@ body {
   --line: #d8e0da;
   --serif: Literary, Georgia, serif;
   --sans: Interface, Arial, sans-serif;
+}
+body {
   font: 500 16px/1.5 var(--sans);
   overflow-wrap: break-word;
 }
-body.dark {
+html.dark {
   --bg: #10221f;
   --ink: #fff8e6;
   --line: #304d46;

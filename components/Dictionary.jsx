@@ -106,10 +106,13 @@ export default function Dictionary({
   const home = atHome && !initial;
   useLayoutEffect(() => {
     if (home && /^#w[/][0-9]+$/.test(location.hash)) return;
-    document.documentElement.classList.remove("inside", "opening-word", "dark");
+    document.documentElement.classList.remove("inside", "opening-word");
     document.body.classList.toggle("inside", !home);
-    document.body.classList.toggle("dark", dark);
-  }, [home, dark]);
+  }, [home]);
+  useLayoutEffect(() => {
+    // Keep the theme set by the head script until preferences have loaded.
+    if (mounted) document.documentElement.classList.toggle("dark", dark);
+  }, [mounted, dark]);
   // Back can arrive before the dictionary and its result rows are ready.
   useLayoutEffect(() => {
     if (page.name !== "loading") route.restoreScroll();
