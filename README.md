@@ -9,6 +9,7 @@ Use Node.js 22 or later with npm. The production build and tests were verified w
 - Run `npm ci` to install locked dependencies.
 - Run `npm run dev` to start the development server.
 - Run `npm test` to test dictionary rules, route compatibility, the data and layer boundaries.
+- Install the headless Chromium browser once with `npx playwright install chromium --only-shell`. Run `npm run test:browser` to check recent words and Back navigation. Playwright builds the production routes in `.next-browser/` and starts a temporary server on `127.0.0.1:3100`.
 - Run `npm run build` and serve the contents of `out/` at the web root using HTTP. Serve all three .bin files as ordinary binary files. Their gzip compression is decoded in the browser. Do not attach an extra Content-Encoding header unless the server compresses them again.
 
 For offline reading use the separately distributed standalone HTML edition. Changes to this Next.js app do not regenerate that edition.

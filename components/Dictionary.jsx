@@ -49,7 +49,8 @@ export default function Dictionary({
   const needed =
     requested ||
     (!atHome && !single) ||
-    (atHome && recent.some((id, i) => labels[i]?.[0] !== id));
+    (atHome &&
+      recent.some((id, i) => labels[i]?.[0] !== id || !labels[i]?.[1]));
   const active = dict ?? compact;
   const wordLink = (id) => {
     const row = active?.entries[id];
@@ -109,6 +110,10 @@ export default function Dictionary({
     document.body.classList.toggle("inside", !home);
     document.body.classList.toggle("dark", dark);
   }, [home, dark]);
+  // Back can arrive before the dictionary and its result rows are ready.
+  useLayoutEffect(() => {
+    if (page.name !== "loading") route.restoreScroll();
+  });
   useEffect(() => {
     point(-1);
     if (mounted && page.name === "entry")
@@ -152,7 +157,7 @@ export default function Dictionary({
   function navigate(url) {
     const id = url?.match(/^#w[/](\d+)$/)?.[1];
     if (id && wordLink(+id).startsWith("/")) {
-      location.assign(wordLink(+id));
+      route.go(wordLink(+id));
       return;
     }
     if (url) route.go(url);

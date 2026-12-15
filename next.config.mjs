@@ -1,4 +1,5 @@
 export default {
+  ...(process.env.FARABI_BROWSER_TEST === "1" && { distDir: ".next-browser" }),
   ...(process.env.VERCEL_ENV
     ? {
         outputFileTracingIncludes: {
