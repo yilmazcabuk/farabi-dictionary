@@ -1,3 +1,7 @@
+import { ArrowRightIcon } from "@solar-icons/react/linear/arrow-right";
+import { AltArrowDownIcon } from "@solar-icons/react/linear/alt-arrow-down";
+import { LinkIcon } from "@solar-icons/react/linear/link";
+import { TransferHorizontalIcon } from "@solar-icons/react/linear/transfer-horizontal";
 import { useState } from "react";
 import { comparisonSenses } from "../domain/thesaurus.mjs";
 import { connections } from "../domain/dictionary.mjs";
@@ -129,14 +133,18 @@ export function Relations({ id, full = false }) {
         ))}
       {full && !empty && <Compare id={id} groups={groups} />}
       {!full && (
-        <a className="action" href={queryLink("t", dict.entries[id][0])}>
-          Anlamları karşılaştır →
+        <a className="compare-link" href={queryLink("t", dict.entries[id][0])}>
+          <TransferHorizontalIcon />
+          Anlamları karşılaştır <ArrowRightIcon />
         </a>
       )}
       {groups[2].length > 0 && (
         <details open={full && indirect}>
           <summary>
-            {labels[2]} ({groups[2].length})
+            <LinkIcon />
+            {labels[2]}
+            <span className="relation-count">{groups[2].length}</span>
+            <AltArrowDownIcon />
           </summary>
           <p>
             Bu kelimeler birbirinin tanımında geçer. Anlamları bağlama göre
@@ -170,7 +178,7 @@ export default function Thesaurus({ id, similar }) {
             return (
               <a key={word} href={queryLink("t", word)}>
                 <b>{word}</b>
-                <span>↔</span>
+                <TransferHorizontalIcon />
                 {dict.entries[opposite.id][0]}
               </a>
             );

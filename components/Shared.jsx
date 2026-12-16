@@ -1,15 +1,10 @@
+import { BookmarkIcon } from "@solar-icons/react/linear/bookmark";
+import { BookmarkIcon as SavedIcon } from "@solar-icons/react/bold/bookmark";
+import { ShuffleIcon } from "@solar-icons/react/linear/shuffle";
 import { createContext, useContext } from "react";
 import { link, queryLink } from "../application/routes.mjs";
 export const Reader = createContext(null);
 export const useReader = () => useContext(Reader);
-export function Icon({ path }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d={path} />
-    </svg>
-  );
-}
-export const mark = "M6 3h12v18l-6-4-6 4z";
 export function play(el, frames, delay = 0) {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     el?.animate?.(frames, {
@@ -33,15 +28,21 @@ export function Save({ id, label }) {
           { transform: "scale(1.18)" },
           { transform: "none" },
         ];
-        play(e.currentTarget.querySelector("svg"), frames);
+        const button = e.currentTarget;
         toggle(id);
-        requestAnimationFrame(() =>
-          play(document.querySelector("#fav .count,#fav svg"), frames),
-        );
+        requestAnimationFrame(() => {
+          play(button.querySelector("svg"), frames);
+          play(document.querySelector("#fav .count,#fav svg"), frames);
+        });
       }}
     >
-      <Icon path={mark} />
-      {label && (active ? "Kaydedildi" : "Kaydet")}
+      {active ? <SavedIcon /> : <BookmarkIcon />}
+      {label && (
+        <span className="save-label">
+          <span aria-hidden={active}>Kaydet</span>
+          <span aria-hidden={!active}>Kaydedildi</span>
+        </span>
+      )}
     </button>
   );
 }
@@ -78,7 +79,7 @@ export function Bar({ children, action }) {
             route.go(link(Math.floor(Math.random() * preview.count)))
           }
         >
-          <Icon path="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q3 0 5-3M14 9q2-3 5-3h2m-3-3 3 3-3 3" />
+          <ShuffleIcon />
           Rastgele kelime
         </button>
       )}

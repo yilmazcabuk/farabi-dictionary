@@ -1,3 +1,4 @@
+import { CloseIcon } from "@solar-icons/react/linear/close";
 export default function About() {
   return (
     <>
@@ -17,7 +18,7 @@ export default function About() {
             aria-label="Kapat"
             onClick={(e) => e.target.closest("dialog").close()}
           >
-            ✕
+            <CloseIcon />
           </button>
         </div>
         <br />
@@ -43,6 +44,9 @@ export default function About() {
           <br />
           Ücretsizdir. Kaydedilenler ve son açtığınız maddeler bu tarayıcıda
           saklanır.
+          <br />
+          <a href="https://solar-icons.dev/">Solar Icons</a> · 480 Design ·{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
         </small>
       </dialog>
     </>

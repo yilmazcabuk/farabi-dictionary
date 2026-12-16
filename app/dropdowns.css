@@ -1,0 +1,184 @@
+select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--green);
+  font: 650 14px/1.4 var(--sans);
+  cursor: pointer;
+}
+#scope,
+#sort {
+  flex: none;
+  background: color-mix(in srgb, var(--panel) 65%, var(--white));
+  border-color: transparent;
+}
+#scope {
+  min-height: 44px;
+  width: 12em;
+}
+#sort {
+  width: 10em;
+}
+.filters {
+  align-items: center;
+  gap: 8px;
+}
+.sense select {
+  margin: 12px 0 2px;
+}
+select:hover,
+select:focus-visible {
+  border-color: var(--green);
+}
+select:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  #scope {
+    max-width: 65%;
+    margin-right: auto;
+    min-height: 40px;
+  }
+  select {
+    padding-inline: 8px;
+  }
+  #sort {
+    font-size: 13px;
+  }
+}
+
+/* Keep the platform picker where customizable selects aren't available. */
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  select::picker-icon {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin-left: auto;
+    background: currentColor;
+    mask: url("/solar/alt-arrow-down.svg") center / contain no-repeat;
+  }
+  select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+  select::picker(select) {
+    min-width: max(anchor-size(width), 180px);
+    max-width: calc(100vw - 24px);
+    max-height: min(360px, calc(100% - 16px));
+    position-try-order: most-height;
+    margin-block: 7px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 12px 32px #082b2430, 0 2px 5px #082b2412;
+    overscroll-behavior: contain;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    select,
+    option {
+      transition: background-color 120ms, color 120ms, border-color 120ms;
+    }
+    select::picker-icon {
+      transition: transform 190ms var(--ease);
+    }
+    select::picker(select) {
+      opacity: 0;
+      transform: scale(0.97);
+      transition:
+        opacity 110ms ease-out,
+        transform 110ms ease-out,
+        display 110ms allow-discrete,
+        overlay 110ms allow-discrete;
+    }
+    select:open::picker(select) {
+      opacity: 1;
+      transform: scale(1);
+      transition-duration: 170ms;
+      transition-timing-function: var(--ease);
+    }
+    @starting-style {
+      select:open::picker(select) {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+    }
+  }
+  option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    color: var(--ink);
+    font: 550 14px/1.4 var(--sans);
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  option:hover,
+  option:focus-visible {
+    background: var(--bg);
+    color: var(--green);
+  }
+  option:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+  }
+  option:checked {
+    background: var(--panel);
+    color: var(--green);
+    font-weight: 720;
+  }
+  option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--green);
+  }
+  optgroup {
+    font: 650 12px/1.5 var(--sans);
+    color: var(--muted);
+    padding: 6px;
+  }
+  optgroup + optgroup {
+    border-top: 1px solid var(--line);
+  }
+  #scope::picker(select) {
+    min-width: 224px;
+  }
+  #scope option::before {
+    content: "";
+    width: 19px;
+    height: 19px;
+    background: var(--green);
+    mask: var(--symbol) center / contain no-repeat;
+  }
+  #scope option[value="q"] {
+    --symbol: url("/solar/book.svg");
+  }
+  #scope option[value="t"] {
+    --symbol: url("/solar/transfer-horizontal.svg");
+  }
+  #scope option[value="p"] {
+    --symbol: url("/solar/link.svg");
+  }
+  #scope option[value="d"] {
+    --symbol: url("/solar/text-align-left.svg");
+  }
+}

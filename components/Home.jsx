@@ -1,17 +1,15 @@
+import { WindIcon } from "@solar-icons/react/linear/wind";
+import { SunsetIcon } from "@solar-icons/react/linear/sunset";
+import { CompassIcon } from "@solar-icons/react/linear/compass";
+import { StarsMinimalisticIcon } from "@solar-icons/react/linear/stars-minimalistic";
 import { useEffect, useState } from "react";
 import { wordPath } from "../application/seo.mjs";
 import { link } from "../application/routes.mjs";
-import { Save, Icon, Bar, useReader } from "./Shared";
+import { Save, Bar, useReader } from "./Shared";
 const tiles = [
-  [
-    "meltem",
-    "M2 8h12a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3",
-  ],
-  [
-    "gün batımı",
-    "M2 15h20M5 18h14M8 21h8M6 15a6 6 0 0 1 12 0M12 2v3M4 6l2 2M20 6l-2 2",
-  ],
-  ["pusula", "M12 2a10 10 0 1 0 .01 0M17 7l-3 7-7 3 3-7zM10 10l4 4"],
+  ["meltem", WindIcon],
+  ["gün batımı", SunsetIcon],
+  ["pusula", CompassIcon],
 ];
 export default function Home({ recent, clear }) {
   const { preview } = useReader();
@@ -44,7 +42,7 @@ export default function Home({ recent, clear }) {
           />
           <section>
             <div className="tag">
-              <Icon path="M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2Z" />
+              <StarsMinimalisticIcon />
               GÜNÜN KELİMESİ{" "}
               <time>
                 {today.toLocaleDateString("tr", {
@@ -65,7 +63,7 @@ export default function Home({ recent, clear }) {
         <aside>
           <Bar>Keşfet</Bar>
           <div className="deck">
-            {tiles.map(([name, path], index) => {
+            {tiles.map(([name, TileIcon], index) => {
               const [i, , , count] = preview.tiles[index];
               return (
                 <a
@@ -73,7 +71,7 @@ export default function Home({ recent, clear }) {
                   key={name}
                   href={preview.publicLinks ? wordPath(i, name) : link(i)}
                 >
-                  <Icon path={path} />
+                  <TileIcon />
                   <span>
                     {name}
                     <small>{count} anlam</small>

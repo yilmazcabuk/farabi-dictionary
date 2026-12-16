@@ -1,5 +1,12 @@
+import { BookmarkIcon } from "@solar-icons/react/linear/bookmark";
+import { BookIcon } from "@solar-icons/react/linear/book";
+import { TransferHorizontalIcon } from "@solar-icons/react/linear/transfer-horizontal";
+import { SunIcon } from "@solar-icons/react/linear/sun";
+import { MoonStarsIcon } from "@solar-icons/react/linear/moon-stars";
+import { MagnifierIcon } from "@solar-icons/react/linear/magnifier";
+import { CloseIcon } from "@solar-icons/react/linear/close";
 import { useEffect, useRef } from "react";
-import { useReader, Icon, mark } from "./Shared";
+import { useReader } from "./Shared";
 import { useSea } from "./sea";
 import { queryLink } from "../application/routes.mjs";
 const choices = {
@@ -24,13 +31,15 @@ export default function Header({ dark, toggleTheme }) {
           Farabi
         </a>
         <a id="home" className={active("home")} href="/">
+          <BookIcon />
           Sözlük
         </a>
         <a id="th" className={active("th")} href="/#t/">
+          <TransferHorizontalIcon />
           Eş ve zıt anlam
         </a>
         <a id="fav" className={active("fav")} href="/#saved">
-          <Icon path={mark} />
+          <BookmarkIcon />
           Kaydedilenler
           {saved.length > 0 && <span className="count">{saved.length}</span>}
         </a>
@@ -40,14 +49,7 @@ export default function Header({ dark, toggleTheme }) {
           aria-label="Temayı değiştir"
           onClick={toggleTheme}
         >
-          <Icon
-            key={String(dark)}
-            path={
-              dark
-                ? "M12 7a5 5 0 1 0 .01 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
-                : "M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"
-            }
-          />
+          {dark ? <SunIcon /> : <MoonStarsIcon />}
         </button>
       </nav>
     </header>
@@ -115,10 +117,7 @@ export function Search({ home, submit, cursor, move }) {
             } else input.current.focus();
           }}
         >
-          <svg viewBox="0 0 24 24">
-            <circle cx="10" cy="10" r="7.5" />
-            <path d="m16 16 5 5" />
-          </svg>
+          <MagnifierIcon />
           <input
             ref={input}
             onFocus={prepare}
@@ -144,7 +143,7 @@ export function Search({ home, submit, cursor, move }) {
             aria-label="Temizle"
             onClick={clear}
           >
-            ✕
+            <CloseIcon />
           </button>
           <select
             id="scope"
@@ -152,7 +151,8 @@ export function Search({ home, submit, cursor, move }) {
             value={scope}
             onChange={(e) => {
               edit(e.target.value, query);
-              input.current.focus();
+              // The picker returns focus to the select as it closes.
+              requestAnimationFrame(() => input.current?.focus());
             }}
           >
             {Object.entries(choices).map(([id, [text]]) => (

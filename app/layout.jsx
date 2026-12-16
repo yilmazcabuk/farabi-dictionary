@@ -1,4 +1,5 @@
 import "./global.css";
+import "./dropdowns.css";
 import { isPublic } from "../infrastructure/site.mjs";
 export const metadata = {
   title: "Farabi — Büyük Türkçe Sözlük",

@@ -63,12 +63,14 @@ a:hover {
 svg {
   width: 20px;
   height: 20px;
+  flex: none;
+}
+svg:not(.solar) {
   stroke: currentColor;
   fill: none;
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  flex: none;
 }
 header,
 footer {
@@ -94,7 +96,6 @@ nav {
 }
 nav a.active {
   color: var(--green);
-  font-weight: 600;
 }
 .brand {
   font: bold 32px Georgia;
@@ -230,8 +231,15 @@ p {
   font-size: 14px;
   font-weight: bold;
 }
-.saved svg {
-  fill: currentColor;
+.save-label {
+  display: grid;
+  text-align: left;
+}
+.save-label span {
+  grid-area: 1 / 1;
+}
+.save-label [aria-hidden="true"] {
+  visibility: hidden;
 }
 .bar {
   margin: 32px 0 18px;
@@ -326,10 +334,6 @@ dialog::backdrop {
   .brand svg {
     width: 30px;
   }
-  nav a:nth-child(2),
-  nav a:nth-child(3) svg {
-    display: none;
-  }
   h1 {
     margin: 36px 0 24px;
   }
@@ -392,15 +396,6 @@ h1 {
 }
 #letters {
   margin: 14px 0 28px;
-}
-select {
-  border: none;
-  border-left: 1px solid var(--line);
-  color: var(--green);
-  background-color: var(--white);
-  font: 600 14px Arial;
-  padding: 8px;
-  cursor: pointer;
 }
 article {
   padding: 32px 38px;
@@ -540,12 +535,6 @@ a:focus-visible {
     width: 34%;
     height: 37px;
   }
-  select {
-    border: 0;
-    padding: 8px 0;
-    margin-right: auto;
-    width: 55%;
-  }
   #letters {
     margin: 10px 0 18px;
   }
@@ -635,9 +624,14 @@ h1 {
   margin-bottom: 20px;
 }
 .count {
-  font: 600 12px Arial;
+  position: absolute;
+  top: calc(50% - 24px);
+  right: calc(100% - 27px);
+  min-width: 16px;
+  text-align: center;
+  font: 700 10px/12px Arial;
   background: var(--panel);
-  padding: 4px 7px;
+  padding: 2px 4px;
   border-radius: 20px;
   color: var(--green);
 }
@@ -722,9 +716,6 @@ h1 {
 .feature p {
   font-size: 22px;
 }
-#scope {
-  max-width: 165px;
-}
 #letters a {
   font-weight: 600;
 }
@@ -795,11 +786,6 @@ h1 {
   .filters input {
     font-size: 16px;
   }
-  .filters select {
-    width: auto;
-    padding-left: 6px;
-    font-size: 13px;
-  }
   nav {
     gap: 10px;
   }
@@ -808,9 +794,6 @@ h1 {
   }
   #fav {
     gap: 5px;
-  }
-  #scope {
-    max-width: 60%;
   }
 }
 @media (max-width: 360px) {
@@ -918,12 +901,8 @@ h1 {
 .pairs b {
   color: var(--green);
 }
-.pairs span {
+.pairs svg {
   color: var(--muted);
-}
-#th.active {
-  color: var(--green);
-  font-weight: bold;
 }
 .intro h2 {
   font-size: 42px;
@@ -990,9 +969,6 @@ h1 {
     display: flex;
     font-size: 14px;
     min-height: 28px;
-  }
-  #fav svg {
-    display: none;
   }
   nav #home {
     justify-self: start;
@@ -1309,7 +1285,6 @@ h3,
 .pairs a {
   font-family: var(--serif);
 }
-select,
 .semantic,
 .count,
 .entry li::marker,
@@ -1344,9 +1319,6 @@ nav .active:after {
   height: 3px;
   background: var(--green);
   border-radius: 4px;
-}
-nav a.active {
-  font-weight: 750;
 }
 .brand {
   font-size: 34px;
@@ -1474,14 +1446,6 @@ form button:last-child:hover,
 form input {
   font: 500 17px var(--sans);
 }
-#scope {
-  max-width: 176px;
-  padding-left: 16px;
-  font-weight: 670;
-}
-select {
-  font-size: 14px;
-}
 .inside .hero {
   padding: 24px 0 0;
   background: none;
@@ -1558,10 +1522,6 @@ aside,
   font-weight: 800;
   white-space: nowrap;
 }
-.feature .tag svg {
-  fill: currentColor;
-  stroke-width: 1;
-}
 .tag time {
   letter-spacing: 0;
   font-size: 13px;
@@ -1587,10 +1547,6 @@ aside,
   padding: 10px 17px;
   font-size: 14px;
   border: 1px solid #34786428;
-}
-.save:hover {
-  box-shadow: 0 0 0 2px var(--green);
-  border-radius: 18px;
 }
 aside {
   background: var(--white);
@@ -1719,9 +1675,6 @@ footer {
 .reading .relation-title {
   margin-bottom: 9px;
 }
-.reading .semantic summary {
-  padding: 0;
-}
 .reading .semantic .chip {
   font-size: 15px;
 }
@@ -1748,9 +1701,6 @@ footer {
 }
 .item span {
   line-height: 1.65;
-}
-.item .save:hover {
-  box-shadow: none;
 }
 .chip {
   font-size: 15px;
@@ -1809,9 +1759,6 @@ dialog h3 {
   }
   form {
     width: 68%;
-  }
-  #scope {
-    max-width: 154px;
   }
   .feature h2 {
     font-size: 38px;
@@ -1882,11 +1829,8 @@ dialog h3 {
   .reading .semantic {
     padding: 18px;
   }
-  .nav {
-    gap: 16px;
-  }
   nav {
-    gap: 22px;
+    gap: 16px;
   }
   .pairs {
     grid-template-columns: repeat(2, 1fr);
@@ -1925,9 +1869,6 @@ dialog h3 {
   nav #fav {
     padding: 6px 0 11px;
     font-size: 14px;
-  }
-  nav #fav .count {
-    padding: 3px 5px;
   }
   .hero {
     padding: 26px 0 clamp(94px, 21vw, 128px);
@@ -1972,11 +1913,6 @@ dialog h3 {
     min-width: 74px;
     height: 38px;
     font-size: 15px;
-  }
-  #scope {
-    width: 56%;
-    max-width: 186px;
-    padding-left: 6px;
   }
   #clear {
     width: 28px;
@@ -2103,9 +2039,6 @@ dialog h3 {
   }
   .filters {
     padding: 8px;
-  }
-  .filters select {
-    font-size: 13px;
   }
   footer {
     margin-top: 26px;
@@ -2258,6 +2191,23 @@ dialog h3 {
     font-size: 13px;
   }
 }
+@media (max-width: 480px) {
+  nav {
+    grid-template-columns: 0.75fr 1.25fr 1fr;
+  }
+  nav #home,
+  nav #th,
+  nav #fav {
+    justify-self: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+  nav #fav .count {
+    top: 3px;
+    left: calc(50% + 10px);
+    right: auto;
+  }
+}
 @media (max-width: 359px) {
   .feature .tag {
     letter-spacing: 0.4px;
@@ -2274,9 +2224,6 @@ dialog h3 {
   }
   .feature p {
     font-size: 16px;
-  }
-  .filters #sort {
-    width: 106px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -2551,7 +2498,7 @@ dialog h3 {
       box-shadow: 0 4px 12px #0e4c3914;
     }
     .save:hover svg {
-      transform: translateY(-2px);
+      transform: scale(1.1);
     }
     #theme:hover svg {
       transform: rotate(16deg);
@@ -2662,16 +2609,6 @@ body:not(.inside) > div.word-page main {
   font-weight: 650;
   flex-wrap: wrap;
 }
-.compare select {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 9px 12px;
-  color: var(--ink);
-  background: var(--white);
-  max-width: 100%;
-  font: inherit;
-  cursor: pointer;
-}
 .compare label select {
   min-width: 0;
   flex: 1 1 150px;
@@ -2700,17 +2637,87 @@ body:not(.inside) > div.word-page main {
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }
-.sense select {
-  font-size: 14px;
-  margin: 12px 0 2px;
-}
 .semantic .sense p {
   color: var(--ink);
   font: 18px/1.5 var(--serif);
   margin-bottom: 0;
 }
-.reading .semantic > .action {
-  margin: 4px 0 12px;
+.semantic .compare-link,
+.semantic summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 11px;
+  font: 650 14px/1.4 var(--sans);
+  text-decoration: none;
+  color: var(--green);
+}
+.semantic .compare-link {
+  background: var(--panel);
+}
+.semantic .compare-link + details {
+  margin-top: 6px;
+}
+.semantic summary {
+  list-style: none;
+  color: var(--ink);
+}
+.semantic summary::-webkit-details-marker {
+  display: none;
+}
+.semantic summary svg,
+.compare-link svg {
+  width: 18px;
+  height: 18px;
+  color: var(--green);
+}
+.semantic summary svg:last-child,
+.compare-link svg:last-child {
+  margin-left: auto;
+}
+.relation-count {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 12px;
+  text-align: center;
+}
+.semantic details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+@media (max-width: 380px) {
+  .reading .semantic {
+    padding: 12px;
+  }
+  .semantic .compare-link,
+  .semantic summary {
+    font-size: 13px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}
+.semantic summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .semantic summary svg:last-child,
+  .compare-link svg:last-child {
+    transition: transform 180ms var(--ease);
+  }
+}
+@media (hover: hover) {
+  .semantic summary:hover {
+    background: var(--panel);
+  }
+  .compare-link:hover svg:last-child {
+    transform: translateX(3px);
+  }
 }
 @media (max-width: 600px) {
   .contrast {
@@ -2724,8 +2731,5 @@ body:not(.inside) > div.word-page main {
   }
   .sense {
     padding: 12px;
-  }
-  .compare select {
-    font-size: 16px;
   }
 }

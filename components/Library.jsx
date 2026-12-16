@@ -1,7 +1,9 @@
+import { CloseIcon } from "@solar-icons/react/linear/close";
+import { LayersIcon } from "@solar-icons/react/linear/layers";
 import { useRef, useEffect, useState, useReducer } from "react";
 import { begin, review } from "../domain/review.mjs";
 import { savedWords } from "../domain/dictionary.mjs";
-import { useReader, Bar, Icon, play } from "./Shared";
+import { useReader, Bar, play } from "./Shared";
 import { Rows } from "./Results";
 function Quiz({ deck, close }) {
   const { dict } = useReader();
@@ -37,7 +39,7 @@ function Quiz({ deck, close }) {
           className="round"
           onClick={() => dialog.current.close()}
         >
-          ✕
+          <CloseIcon />
         </button>
       </div>
       <progress value={index} max={cards.length} />
@@ -120,7 +122,7 @@ export default function Library() {
               disabled={!cards.length}
               onClick={() => study(cards)}
             >
-              <Icon path="M7 6h14v15H7zM3 17V2h14M11 11h6m-6 5h4" />
+              <LayersIcon />
               Kartlarla çalış
             </button>
           ) : null

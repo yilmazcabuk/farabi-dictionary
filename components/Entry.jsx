@@ -1,8 +1,9 @@
+import { CopyIcon } from "@solar-icons/react/linear/copy";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { wordPath } from "../application/seo.mjs";
 import { related } from "../domain/dictionary.mjs";
 import { queryLink } from "../application/routes.mjs";
-import { Save, useReader, Bar, Chips, Icon, play } from "./Shared";
+import { Save, useReader, Bar, Chips, play } from "./Shared";
 import { Relations } from "./Thesaurus";
 export default function Entry({ id, initialExample, loadExample }) {
   const { dict, preview, wordLink } = useReader(),
@@ -61,7 +62,7 @@ export default function Entry({ id, initialExample, loadExample }) {
             </a>
           )}
           <button id="copy" className="action" onClick={copy}>
-            <Icon path="M9 9h12v12H9zM5 15H3V3h12v2" />
+            <CopyIcon />
             {status}
           </button>
           <Save id={id} label />
